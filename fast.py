@@ -160,9 +160,11 @@ class ExerciseSession:
         # Add exercise-specific data
         response.update(self._get_exercise_specific_data())
         
-        # Encode processed frame as base64
-        _, buffer = cv2.imencode('.jpg', processed_frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
-        response["frame"] = base64.b64encode(buffer).decode('utf-8')
+        # Skip frame encoding by default for lower latency
+        # Only encode if explicitly requested (set include_frame=True on session)
+        if getattr(self, 'include_frame', False):
+            _, buffer = cv2.imencode('.jpg', processed_frame, [cv2.IMWRITE_JPEG_QUALITY, 50])
+            response["frame"] = base64.b64encode(buffer).decode('utf-8')
         
         return response
     
