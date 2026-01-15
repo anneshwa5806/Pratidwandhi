@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Local files
+*.mp4
+*.avi
+*.mov
+uploads/
+results/
+runs/
+alerts/
+
+# Model files (will download on startup or include in deploy)
+# Uncomment if you want to include models in git
+# *.pt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local
+
+# Next.js (if in same repo)
+frontend/.next/
+frontend/node_modules/
