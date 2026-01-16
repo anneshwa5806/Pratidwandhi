@@ -1,0 +1,84 @@
+.navContainer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+    .navContainer {
+        top: 0;
+        bottom: auto;
+        padding: 24px;
+    }
+}
+
+.navBar {
+    pointer-events: auto;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.navItem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navItem:hover {
+    color: #fff;
+}
+
+.navItemActive {
+    color: #fff;
+}
+
+.navIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.navLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.activeBg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-primary), #00a8cc);
+    border-radius: 9999px;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .navLabel {
+        display: none;
+    }
+
+    .navItem {
+        padding: 12px;
+    }
+}

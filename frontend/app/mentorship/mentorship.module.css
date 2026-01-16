@@ -1,0 +1,229 @@
+.main {
+    min-height: 100vh;
+    padding: 100px 24px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.headerStats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.statBox {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    padding: 32px 48px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+    min-width: 200px;
+}
+
+.statBox:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.statIcon {
+    color: var(--accent-primary);
+    margin-bottom: 16px;
+    padding: 12px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 50%;
+}
+
+.statValue {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.statLabel {
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+}
+
+.section {
+    margin-bottom: 80px;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.sectionHeader h2 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+.card {
+    background: var(--bg-glass);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    transition: all 0.4s ease;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cardImage {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .cardImage {
+    transform: scale(1.05);
+}
+
+.cardContent {
+    padding: 32px;
+    background: linear-gradient(to bottom, var(--bg-secondary), rgba(15, 23, 42, 0.95));
+    position: relative;
+    z-index: 1;
+}
+
+.cardContent h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.cardContent p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* Fund List */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fundCard {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    padding: 32px;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 40px;
+    transition: all 0.3s ease;
+}
+
+.fundCard:hover {
+    border-color: var(--accent-primary);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.fundInfo h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.fundInfo p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.fundProgress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.progressBar {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-success), #10b981);
+    border-radius: 6px;
+    transition: width 1s ease-out;
+}
+
+.fundStats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .fundCard {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .statsBox {
+        width: 100%;
+    }
+}

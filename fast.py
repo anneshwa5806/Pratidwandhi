@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Query
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Query, UploadFile, File, Form
 from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
@@ -22,6 +22,7 @@ import uvicorn
 from utils import PoseCalibrator
 from metrics import PerformanceMetrics
 from ai import analyze_exercise_metrics
+from diet_ai import diet_assistant
 
 
 # Store active sessions
@@ -768,6 +769,94 @@ async def run_ai_analysis():
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Analysis error: {str(e)}")
+
+
+
+@app.get("/dashboard/stats")
+async def get_dashboard_stats():
+    """Get aggregated dashboard stats from saved results."""
+    try:
+        if not RESULTS_FOLDER.exists():
+            return {"stats": [], "chart_data": []}
+            
+        files = list(RESULTS_FOLDER.glob("metrics_*.json"))
+        sessions = []
+        
+        for file in files:
+            try:
+                with open(file, 'r') as f:
+                    data = json.load(f)
+                    sessions.append(data)
+            except Exception as e:
+                print(f"Error reading {file}: {e}")
+                
+        # Sort by timestamp
+        sessions.sort(key=lambda x: x.get('timestamp', '0'), reverse=True)
+        
+        # Calculate Aggregates
+        total_workouts = len(sessions)
+        
+        # Recent Score (from last session)
+        recent_score = 0
+        recent_trend = 0
+        if sessions:
+            recent_score = sessions[0].get('overall_score', 0)
+            if len(sessions) > 1:
+                prev_score = sessions[1].get('overall_score', 0)
+                recent_trend = recent_score - prev_score
+        
+        # Chart Data (Last 7 sessions)
+        chart_data = []
+        for session in reversed(sessions[:7]):
+            ts = session.get('timestamp', '')
+            try:
+                # Assuming timestamp format "YYYY-MM-DD HH:MM:SS"
+                date_obj = datetime.strptime(ts, "%Y-%m-%d %H:%M:%S")
+                day_name = date_obj.strftime("%a")
+            except:
+                day_name = 'Day'
+            
+            chart_data.append({
+                "day": day_name,
+                "score": session.get('overall_score', 0)
+            })
+            
+        return {
+            "recent_score": recent_score,
+            "recent_trend": recent_trend,
+            "total_workouts": total_workouts,
+            "chart_data": chart_data
+        }
+            
+    except Exception as e:
+        print(f"Error generating stats: {e}")
+        return {"error": str(e)}
+
+
+
+import traceback
+
+@app.post("/diet/chat")
+async def diet_chat(
+    user_id: str = Form(...),
+    message: str = Form(...),
+    file: Optional[UploadFile] = File(None)
+):
+    """Chat with the AI Dietitian, optionally analyzing a PDF report."""
+    try:
+        pdf_content = None
+        if file:
+            if file.content_type != "application/pdf":
+                raise HTTPException(status_code=400, detail="Only PDF files are supported.")
+            pdf_content = await file.read()
+        
+        response = diet_assistant.get_chat_response(user_id, message, pdf_content)
+        
+        return {"response": response}
+    except Exception as e:
+        print(f"Error in diet chat: {e}")
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 # =========================================================================
